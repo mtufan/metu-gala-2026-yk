@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>METU Gala 2026 — YK Fotoğraf Oylama</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface2: #1f242e;
+    --border: #2b313e;
+    --text: #e8ecf3;
+    --muted: #939db0;
+    --accent: #5b8cff;
+    --accent-hover: #4778f5;
+    --fav: #f43f5e;
+    --fav-bg: rgba(244, 63, 94, 0.16);
+    --gold: #f59e0b;
+    --green: #22c55e;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Login Gate */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .login-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(91, 140, 255, 0.12);
+    border: 1px solid rgba(91, 140, 255, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .login-card h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .login-card p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field select, .field input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    outline: none;
+  }
+  .field select:focus, .field input:focus {
+    border-color: var(--accent);
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .login-error {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    color: #fda4af;
+    font-size: 13px;
+  }
+
+  /* App Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 17, 21, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .user-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-sm {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-sm:hover { border-color: #465066; }
+  .btn-sm.accent {
+    background: rgba(91, 140, 255, 0.14);
+    border-color: rgba(91, 140, 255, 0.4);
+    color: #b9ceff;
+  }
+
+  /* Stats & Controls */
+  .stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stats-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .stat-chip strong { color: var(--text); }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filters select {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  /* Grid */
+  .main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (min-width: 1260px) {
+    .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s;
+  }
+  .card.is-fav {
+    border-color: rgba(244, 63, 94, 0.55);
+  }
+  .thumb-wrap {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: #0b0d11;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s;
+  }
+  .thumb-wrap:hover img {
+    transform: scale(1.02);
+  }
+  .photo-id-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(15, 17, 21, 0.78);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+  .vote-badge-top {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(245, 158, 11, 0.92);
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .card-foot {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 46px;
+  }
+  .voters-text {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .fav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.12s;
+  }
+  .fav-btn:hover { border-color: var(--fav); }
+  .fav-btn.active {
+    background: var(--fav-bg);
+    border-color: var(--fav);
+    color: #fda4af;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 10, 14, 0.94);
+    display: flex;
+    flex-direction: column;
+  }
+  .lb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .lb-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lb-body {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .lb-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    user-select: none;
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(15, 17, 21, 0.72);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-nav:hover { background: rgba(91, 140, 255, 0.45); }
+  .lb-prev { left: 14px; }
+  .lb-next { right: 14px; }
+  .lb-foot {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .lb-voters {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .lb-voters strong { color: var(--text); }
+  .lb-fav-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lb-fav-btn.active {
+    background: var(--fav);
+    border-color: var(--fav);
+    color: #fff;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    z-index: 200;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Gate -->
+<div id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <div class="login-badge">METU Gala 2026 · YK</div>
+    <h1>Fotoğraf Oylama</h1>
+    <p>Toplu paylaşımda öne çıkarılacak fotoğrafları seçmek için ismini seçip şifreni gir.</p>
+
+    <div class="field">
+      <label for="loginUsername">YK Üyesi</label>
+      <select id="loginUsername" required>
+        <option value="">Seçiniz...</option>
+        <option value="mustafa">Mustafa Tufan</option>
+        <option value="emel">Emel Dağ</option>
+        <option value="ferhat">Ferhat Tözünler</option>
+        <option value="mahmut">Mahmut Güler</option>
+        <option value="mine">Mine Ulusoy Yılmaz</option>
+        <option value="onder">Önder Altan</option>
+        <option value="serbulent">Serbülent Ünsal</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="loginPasscode">Şifre</label>
+      <input id="loginPasscode" type="password" placeholder="Örn: gala-xxxx" autocomplete="current-password" required>
+    </div>
+
+    <button id="loginSubmit" type="submit" class="btn-primary">Giriş Yap</button>
+    <div id="loginError" class="login-error hidden"></div>
+  </form>
+</div>
+
+<!-- Main App -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <div class="brand">
+          <h1 class="brand-title">METU Gala 2026 — YK Oylama</h1>
+          <span id="currentUserBadge" class="user-pill"></span>
+        </div>
+        <div class="top-actions">
+          <button id="refreshBtn" class="btn-sm" type="button">↻ Yenile</button>
+          <button id="exportBtn" class="btn-sm accent" type="button">En Çok Favlananları İndir (JSON)</button>
+          <button id="logoutBtn" class="btn-sm" type="button">Çıkış</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stats-pills">
+          <span class="stat-chip">Toplam: <strong id="statTotal">0</strong></span>
+          <span class="stat-chip">Benim Favlarım: <strong id="statMine">0</strong></span>
+          <span class="stat-chip">En Az 1 Fav Alan: <strong id="statVoted">0</strong></span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="tabs">
+          <button class="tab active" data-tab="all" type="button">Tümü</button>
+          <button class="tab" data-tab="top" type="button">⭐ En Çok Favlananlar</button>
+          <button class="tab" data-tab="mine" type="button">❤️ Benim Favlarım</button>
+        </div>
+
+        <div class="filters">
+          <select id="voterFilter" title="Kişiye Göre Filtrele">
+            <option value="">Kişiye Göre: Tümü</option>
+          </select>
+          <select id="sortOrder" title="Sıralama">
+            <option value="num_asc">Sıra: Fotoğraf No</option>
+            <option value="votes_desc">Sıra: En Çok Fav</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="galleryGrid" class="grid"></div>
+    <div id="emptyState" class="empty-state hidden">Bu filtrede fotoğraf bulunamadı.</div>
+  </main>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+  <div class="lb-top">
+    <div id="lbTitle" class="lb-title">#001</div>
+    <button id="lbClose" class="btn-sm" type="button">✕ Kapat (Esc)</button>
+  </div>
+  <div id="lbBody" class="lb-body">
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Önceki">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Sonraki">›</button>
+  </div>
+  <div class="lb-foot">
+    <div id="lbVoters" class="lb-voters"></div>
+    <button id="lbFavBtn" class="lb-fav-btn" type="button">🤍 Favla (F)</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://ilknoapnsnnqtvchzelb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_yLoD7euTl1Gowq-CXPNIFw_hYNFr8xG";
+  const AUTH_STORAGE_KEY = "gala_yk_auth_v1";
+
+  const state = {
+    auth: null, // { username, passcode, display_name, is_admin }
+    photos: [], // [{ id, num, original_name, width, height }]
+    users: [],  // [{ username, display_name, is_admin }]
+    userMap: {}, // username -> display_name
+    votesByPhoto: {}, // photo_id -> Set(username)
+    activeTab: "all",
+    voterFilter: "",
+    sortOrder: "num_asc",
+    filteredPhotos: [],
+    lbIndex: -1,
+    pendingToggles: new Set(),
+  };
+
+  // DOM refs
+  const loginView = document.getElementById("loginView");
+  const appView = document.getElementById("appView");
+  const loginForm = document.getElementById("loginForm");
+  const loginUsername = document.getElementById("loginUsername");
+  const loginPasscode = document.getElementById("loginPasscode");
+  const loginSubmit = document.getElementById("loginSubmit");
+  const loginError = document.getElementById("loginError");
+
+  const currentUserBadge = document.getElementById("currentUserBadge");
+  const refreshBtn = document.getElementById("refreshBtn");
+  const exportBtn = document.getElementById("exportBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const statTotal = document.getElementById("statTotal");
+  const statMine = document.getElementById("statMine");
+  const statVoted = document.getElementById("statVoted");
+
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  const voterFilter = document.getElementById("voterFilter");
+  const sortOrder = document.getElementById("sortOrder");
+  const galleryGrid = document.getElementById("galleryGrid");
+  const emptyState = document.getElementById("emptyState");
+
+  const lightbox = document.getElementById("lightbox");
+  const lbTitle = document.getElementById("lbTitle");
+  const lbBody = document.getElementById("lbBody");
+  const lbImg = document.getElementById("lbImg");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
+  const lbClose = document.getElementById("lbClose");
+  const lbVoters = document.getElementById("lbVoters");
+  const lbFavBtn = document.getElementById("lbFavBtn");
+  const toastEl = document.getElementById("toast");
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+  }
+
+  async function rpc(name, payload) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (_) {}
+    if (!res.ok) {
+      const msg = (data && (data.message || data.error)) || `HTTP ${res.status}`;
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  function firstName(username) {
+    const full = state.userMap[username] || username;
+    return full.split(" ")[0];
+  }
+
+  function fullName(username) {
+    return state.userMap[username] || username;
+  }
+
+  function getVoters(photoId) {
+    const set = state.votesByPhoto[photoId];
+    return set ? Array.from(set) : [];
+  }
+
+  function isMyFav(photoId) {
+    if (!state.auth) return false;
+    const set = state.votesByPhoto[photoId];
+    return Boolean(set && set.has(state.auth.username));
+  }
+
+  async function loadPhotos() {
+    if (state.photos.length) return;
+    const res = await fetch("photos.json");
+    if (!res.ok) throw new Error("photos.json yüklenemedi");
+    state.photos = await res.json();
+  }
+
+  async function refreshState(silent = false) {
+    if (!state.auth) return;
+    try {
+      const data = await rpc("gala_yk_get_state", {
+        p_username: state.auth.username,
+        p_passcode: state.auth.passcode,
+      });
+      state.users = data.users || [];
+      state.userMap = {};
+      for (const u of state.users) {
+        state.userMap[u.username] = u.display_name;
+      }
+
+      const nextVotes = {};
+      for (const fav of (data.favorites || [])) {
+        if (!nextVotes[fav.photo_id]) nextVotes[fav.photo_id] = new Set();
+        nextVotes[fav.photo_id].add(fav.username);
+      }
+      state.votesByPhoto = nextVotes;
+
+      populateVoterFilter();
+      render();
+      if (!silent) showToast("Güncellendi");
+    } catch (err) {
+      if (String(err.message).includes("unauthorized")) {
+        doLogout();
+        return;
+      }
+      if (!silent) showToast("Yenileme hatası: " + err.message);
+    }
+  }
+
+  function populateVoterFilter() {
+    const prev = voterFilter.value;
+    voterFilter.innerHTML = '<option value="">Kişiye Göre: Tümü</option>';
+    for (const u of state.users) {
+      const opt = document.createElement("option");
+      opt.value = u.username;
+      opt.textContent = u.display_name;
+      voterFilter.appendChild(opt);
+    }
+    voterFilter.value = prev;
+  }
+
+  function computeFiltered() {
+    let list = state.photos.slice();
+
+    if (state.activeTab === "top") {
+      list = list.filter(p => getVoters(p.id).length > 0);
+    } else if (state.activeTab === "mine") {
+      list = list.filter(p => isMyFav(p.id));
+    }
+
+    if (state.voterFilter) {
+      list = list.filter(p => {
+        const set = state.votesByPhoto[p.id];
+        return Boolean(set && set.has(state.voterFilter));
+      });
+    }
+
+    const effectiveSort = state.activeTab === "top" ? "votes_desc" : state.sortOrder;
+    if (effectiveSort === "votes_desc") {
+      list.sort((a, b) => {
+        const diff = getVoters(b.id).length - getVoters(a.id).length;
+        return diff !== 0 ? diff : a.num - b.num;
+      });
+    } else {
+      list.sort((a, b) => a.num - b.num);
+    }
+
+    state.filteredPhotos = list;
+  }
+
+  function updateStats() {
+    statTotal.textContent = state.photos.length;
+    let mine = 0;
+    let voted = 0;
+    for (const p of state.photos) {
+      const count = getVoters(p.id).length;
+      if (count > 0) voted++;
+      if (isMyFav(p.id)) mine++;
+    }
+    statMine.textContent = mine;
+    statVoted.textContent = voted;
+  }
+
+  function render() {
+    updateStats();
+    computeFiltered();
+
+    sortOrder.disabled = state.activeTab === "top";
+    if (state.activeTab === "top") {
+      sortOrder.value = "votes_desc";
+    }
+
+    const list = state.filteredPhotos;
+    galleryGrid.innerHTML = "";
+    if (list.length === 0) {
+      emptyState.classList.remove("hidden");
+      return;
+    }
+    emptyState.classList.add("hidden");
+
+    const frag = document.createDocumentFragment();
+    list.forEach((photo, idx) => {
+      const voters = getVoters(photo.id);
+      const favCount = voters.length;
+      const mine = isMyFav(photo.id);
+
+      const card = document.createElement("div");
+      card.className = "card" + (mine ? " is-fav" : "");
+      card.dataset.photoId = photo.id;
+
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "thumb-wrap";
+      thumbWrap.addEventListener("click", () => openLightbox(idx));
+
+      const img = document.createElement("img");
+      img.src = `thumbs/${photo.id}.jpg`;
+      img.alt = `Fotoğraf #${photo.id}`;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      const idBadge = document.createElement("span");
+      idBadge.className = "photo-id-badge";
+      idBadge.textContent = `#${photo.id}`;
+
+      thumbWrap.appendChild(img);
+      thumbWrap.appendChild(idBadge);
+
+      if (favCount > 0) {
+        const voteBadge = document.createElement("span");
+        voteBadge.className = "vote-badge-top";
+        voteBadge.textContent = `★ ${favCount}`;
+        thumbWrap.appendChild(voteBadge);
+      }
+
+      const foot = document.createElement("div");
+      foot.className = "card-foot";
+
+      const votersText = document.createElement("div");
+      votersText.className = "voters-text";
+      votersText.textContent = favCount > 0
+        ? voters.map(firstName).join(", ")
+        : "Henüz fav yok";
+      votersText.title = favCount > 0 ? voters.map(fullName).join(", ") : "";
+
+      const favBtn = document.createElement("button");
+      favBtn.type = "button";
+      favBtn.className = "fav-btn" + (mine ? " active" : "");
+      favBtn.innerHTML = `${mine ? "❤️" : "🤍"} <span>${favCount}</span>`;
+      favBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFavorite(photo.id);
+      });
+
+      foot.appendChild(votersText);
+      foot.appendChild(favBtn);
+
+      card.appendChild(thumbWrap);
+      card.appendChild(foot);
+      frag.appendChild(card);
+    });
+
+    galleryGrid.appendChild(frag);
+    if (!lightbox.classList.contains("hidden")) {
+      renderLightboxContent();
+    }
+  }
+
+  async function toggleFavorite(photoId) {
+    if (!state.auth || state.pendingToggles.has(photoId)) return;
+    state.pendingToggles.add(photoId);
+
+    // Optimistic update
+    const prevSet = new Set(state.votesByPhoto[photoId] || []);
+    const nextSet = new Set(prevSet);
+    if (nextSet.has(state.auth.username)) {
+      nextSet.delete(state.auth.username);
+    } else {
+      nextSet.add(state.auth.username);
+    }
+    state.votesByPhoto[photoId] = nextSet;
+    render();
+
+    try {
+      const res = await rpc("gala_yk_toggle_favorite", {
+        p_username: state.auth.username,
+        p_passcode: state.auth.passcode,
+        p_photo_id: photoId,
+      });
+      state.votesByPhoto[photoId] = new Set(res.voters || []);
+      render();
+    } catch (err) {
+      state.votesByPhoto[photoId] = prevSet;
+      render();
+      showToast("Kaydedilemedi: " + err.message);
+    } finally {
+      state.pendingToggles.delete(photoId);
+    }
+  }
+
+  // Lightbox
+  function openLightbox(idx) {
+    if (idx < 0 || idx >= state.filteredPhotos.length) return;
+    state.lbIndex = idx;
+    lightbox.classList.remove("hidden");
+    renderLightboxContent();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    state.lbIndex = -1;
+  }
+
+  function renderLightboxContent() {
+    const photo = state.filteredPhotos[state.lbIndex];
+    if (!photo) {
+      closeLightbox();
+      return;
+    }
+    const voters = getVoters(photo.id);
+    const mine = isMyFav(photo.id);
+
+    lbTitle.textContent = `#${photo.id} · ${photo.original_name} (${state.lbIndex + 1}/${state.filteredPhotos.length})`;
+    lbImg.src = `thumbs/${photo.id}.jpg`;
+    lbImg.alt = `Fotoğraf #${photo.id}`;
+
+    lbVoters.innerHTML = voters.length > 0
+      ? `<strong>${voters.length} fav:</strong> ${voters.map(fullName).join(", ")}`
+      : "Henüz kimse favlamadı";
+
+    lbFavBtn.className = "lb-fav-btn" + (mine ? " active" : "");
+    lbFavBtn.textContent = mine ? "❤️ Favlandı (Kaldır - F)" : "🤍 Favla (F)";
+  }
+
+  function stepLightbox(delta) {
+    if (state.filteredPhotos.length === 0) return;
+    const n = state.filteredPhotos.length;
+    state.lbIndex = (state.lbIndex + delta + n) % n;
+    renderLightboxContent();
+  }
+
+  // Export top favorited JSON
+  function exportTopFavorites() {
+    const items = state.photos
+      .map(p => {
+        const voters = getVoters(p.id);
+        return {
+          id: p.id,
+          num: p.num,
+          original_name: p.original_name,
+          fav_count: voters.length,
+          voters: voters.map(fullName),
+          voter_usernames: voters,
+        };
+      })
+      .filter(x => x.fav_count > 0)
+      .sort((a, b) => (b.fav_count - a.fav_count) || (a.num - b.num));
+
+    if (items.length === 0) {
+      showToast("Henüz favlanan fotoğraf yok");
+      return;
+    }
+
+    const payload = {
+      exported_at: new Date().toISOString(),
+      total_voted_photos: items.length,
+      items,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `metu-gala-2026-top-favs-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`${items.length} fotoğraf JSON olarak indirildi`);
+  }
+
+  // Auth flow
+  async function enterApp(auth) {
+    state.auth = auth;
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(auth));
+    currentUserBadge.textContent = auth.display_name;
+    loginView.classList.add("hidden");
+    appView.classList.remove("hidden");
+
+    await loadPhotos();
+    await refreshState(true);
+  }
+
+  function doLogout() {
+    state.auth = null;
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    closeLightbox();
+    appView.classList.add("hidden");
+    loginView.classList.remove("hidden");
+    loginPasscode.value = "";
+  }
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginError.classList.add("hidden");
+    const username = loginUsername.value.trim();
+    const passcode = loginPasscode.value.trim();
+    if (!username || !passcode) return;
+
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = "Kontrol ediliyor...";
+    try {
+      const res = await rpc("gala_yk_login", {
+        p_username: username,
+        p_passcode: passcode,
+      });
+      if (!res || !res.ok) {
+        throw new Error((res && res.error) || "Giriş başarısız");
+      }
+      await enterApp({
+        username: res.username,
+        passcode,
+        display_name: res.display_name,
+        is_admin: res.is_admin,
+      });
+    } catch (err) {
+      loginError.textContent = err.message || "Giriş başarısız";
+      loginError.classList.remove("hidden");
+    } finally {
+      loginSubmit.disabled = false;
+      loginSubmit.textContent = "Giriş Yap";
+    }
+  });
+
+  // Event listeners
+  refreshBtn.addEventListener("click", () => refreshState(false));
+  exportBtn.addEventListener("click", exportTopFavorites);
+  logoutBtn.addEventListener("click", doLogout);
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      state.activeTab = tab.dataset.tab;
+      render();
+    });
+  });
+
+  voterFilter.addEventListener("change", () => {
+    state.voterFilter = voterFilter.value;
+    render();
+  });
+
+  sortOrder.addEventListener("change", () => {
+    state.sortOrder = sortOrder.value;
+    render();
+  });
+
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", () => stepLightbox(-1));
+  lbNext.addEventListener("click", () => stepLightbox(1));
+  lbFavBtn.addEventListener("click", () => {
+    const photo = state.filteredPhotos[state.lbIndex];
+    if (photo) toggleFavorite(photo.id);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+    else if (e.key.toLowerCase() === "f") {
+      const photo = state.filteredPhotos[state.lbIndex];
+      if (photo) toggleFavorite(photo.id);
+    }
+  });
+
+  // Mobile touch swipe in lightbox
+  let touchStartX = null;
+  lbBody.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  lbBody.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 45) {
+      stepLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  // Auto-refresh every 30s while visible
+  setInterval(() => {
+    if (state.auth && document.visibilityState === "visible") {
+      refreshState(true);
+    }
+  }, 30000);
+
+  // Restore saved session on load
+  (async () => {
+    const savedRaw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!savedRaw) return;
+    try {
+      const saved = JSON.parse(savedRaw);
+      if (!saved || !saved.username || !saved.passcode) return;
+      const res = await rpc("gala_yk_login", {
+        p_username: saved.username,
+        p_passcode: saved.passcode,
+      });
+      if (res && res.ok) {
+        await enterApp({
+          username: res.username,
+          passcode: saved.passcode,
+          display_name: res.display_name,
+          is_admin: res.is_admin,
+        });
+      } else {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+    } catch (_) {
+      // Keep login screen if network fails
+    }
+  })();
+})();
+</script>
+</body>
+</html>
