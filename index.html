@@ -31,7 +31,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  button, input, select {
+  button, input, select, textarea {
     font: inherit;
     color: inherit;
   }
@@ -88,7 +88,7 @@
     color: var(--muted);
     margin-bottom: 6px;
   }
-  .field select, .field input {
+  .field select, .field input, .field textarea {
     width: 100%;
     padding: 11px 12px;
     border-radius: 10px;
@@ -97,7 +97,7 @@
     color: var(--text);
     outline: none;
   }
-  .field select:focus, .field input:focus {
+  .field select:focus, .field input:focus, .field textarea:focus {
     border-color: var(--accent);
   }
   .btn-primary {
@@ -150,7 +150,7 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
   .brand-title {
@@ -166,6 +166,15 @@
     background: var(--surface2);
     border: 1px solid var(--border);
     color: var(--text);
+  }
+  .admin-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
   }
   .top-actions {
     display: flex;
@@ -262,7 +271,7 @@
   .main {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 16px 16px 96px;
   }
   .grid {
     display: grid;
@@ -347,6 +356,37 @@
     white-space: nowrap;
     flex: 1;
   }
+  .voter-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+  .voter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    max-width: 100%;
+  }
+  .voter-chip-del {
+    border: none;
+    background: transparent;
+    color: #fda4af;
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .voter-chip-del:hover { color: #f43f5e; }
+
   .fav-btn {
     display: inline-flex;
     align-items: center;
@@ -446,6 +486,10 @@
     flex-wrap: wrap;
   }
   .lb-voters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
     font-size: 13px;
     color: var(--muted);
   }
@@ -465,6 +509,227 @@
     border-color: var(--fav);
     color: #fff;
   }
+
+  /* Modal (Passcode) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(8, 10, 14, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  /* Floating Voice Feedback Button & Drawer */
+  .voice-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 110;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(91, 140, 255, 0.5);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+  .voice-fab:hover { background: var(--accent-hover); }
+  .voice-fab-badge {
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .voice-drawer {
+    position: fixed;
+    right: 16px;
+    bottom: 74px;
+    z-index: 115;
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(76vh, 620px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .vd-head {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vd-head h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+  .vd-body {
+    padding: 12px 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mic-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(91, 140, 255, 0.45);
+    background: rgba(91, 140, 255, 0.16);
+    color: #dbeafe;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .mic-btn.listening {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #ef4444;
+    color: #fecaca;
+    animation: pulseMic 1.2s infinite;
+  }
+  @keyframes pulseMic {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  }
+  .vd-textarea {
+    width: 100%;
+    min-height: 74px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    resize: vertical;
+    font-size: 13px;
+  }
+  .vd-photo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(91, 140, 255, 0.15);
+    border: 1px solid rgba(91, 140, 255, 0.35);
+    color: #bfdbfe;
+    align-self: flex-start;
+  }
+  .vd-photo-tag button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0;
+  }
+  .vd-hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .vd-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .vd-list-head span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .fb-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fb-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .fb-author { font-weight: 700; color: var(--text); }
+  .fb-status {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .fb-status.pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+  .fb-status.approved { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+  .fb-status.rejected { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+  .fb-msg {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  .fb-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .fb-btn {
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fb-btn.approve { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+  .fb-btn.reject { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+  .fb-btn.del { color: var(--muted); }
 
   .toast {
     position: fixed;
@@ -523,8 +788,10 @@
         <div class="brand">
           <h1 class="brand-title">METU Gala 2026 — YK Oylama</h1>
           <span id="currentUserBadge" class="user-pill"></span>
+          <span id="adminBadge" class="admin-pill hidden">🛡️ Admin</span>
         </div>
         <div class="top-actions">
+          <button id="changePassBtn" class="btn-sm" type="button">🔑 Şifre</button>
           <button id="refreshBtn" class="btn-sm" type="button">↻ Yenile</button>
           <button id="exportBtn" class="btn-sm accent" type="button">En Çok Favlananları İndir (JSON)</button>
           <button id="logoutBtn" class="btn-sm" type="button">Çıkış</button>
@@ -563,6 +830,54 @@
     <div id="galleryGrid" class="grid"></div>
     <div id="emptyState" class="empty-state hidden">Bu filtrede fotoğraf bulunamadı.</div>
   </main>
+
+  <!-- Floating Voice Feedback Button -->
+  <button id="voiceFab" class="voice-fab" type="button">
+    🎤 Dokun &amp; Konuş
+    <span id="voiceFabBadge" class="voice-fab-badge hidden">0</span>
+  </button>
+
+  <!-- Voice Feedback Drawer -->
+  <section id="voiceDrawer" class="voice-drawer hidden" aria-label="Geri Bildirim">
+    <div class="vd-head">
+      <h3>🎤 Sesli / Yazılı Geri Bildirim</h3>
+      <button id="vdClose" class="btn-sm" type="button">✕</button>
+    </div>
+    <div class="vd-body">
+      <button id="micBtn" class="mic-btn" type="button">🎤 Dokun &amp; Konuş</button>
+      <div id="speechHint" class="vd-hint hidden"></div>
+      <div id="vdPhotoTag" class="vd-photo-tag hidden">
+        <span id="vdPhotoTagText"></span>
+        <button id="vdClearPhoto" type="button" title="Fotoğraf etiketini kaldır">×</button>
+      </div>
+      <textarea id="fbMessage" class="vd-textarea" placeholder="İstersen konuş, istersen buraya yaz... (Şimdilik Mustafa'nın onayına düşer)"></textarea>
+      <button id="fbSubmit" class="btn-primary" type="button">Gönder</button>
+
+      <div class="vd-list-head">
+        <span>Geri Bildirimler</span>
+        <select id="fbFilter" class="hidden" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);font-size:12px;">
+          <option value="pending">Onay Bekleyenler</option>
+          <option value="all">Tümü</option>
+        </select>
+      </div>
+      <div id="fbList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Passcode Modal -->
+<div id="passModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <form id="passForm" class="modal-card">
+    <div class="modal-head">
+      <h2>🔑 Hızlı Şifre Değiştir</h2>
+      <button id="passClose" class="btn-sm" type="button">✕</button>
+    </div>
+    <div class="field">
+      <label for="newPassInput">Yeni Şifre (en az 3 karakter)</label>
+      <input id="newPassInput" type="text" placeholder="Yeni şifreni yaz..." minlength="3" required>
+    </div>
+    <button id="passSaveBtn" class="btn-primary" type="submit">Kaydet</button>
+  </form>
 </div>
 
 <!-- Lightbox -->
@@ -596,12 +911,14 @@
     users: [],  // [{ username, display_name, is_admin }]
     userMap: {}, // username -> display_name
     votesByPhoto: {}, // photo_id -> Set(username)
+    feedbacks: [],
     activeTab: "all",
     voterFilter: "",
     sortOrder: "num_asc",
     filteredPhotos: [],
     lbIndex: -1,
     pendingToggles: new Set(),
+    fbTagPhotoId: null,
   };
 
   // DOM refs
@@ -614,6 +931,8 @@
   const loginError = document.getElementById("loginError");
 
   const currentUserBadge = document.getElementById("currentUserBadge");
+  const adminBadge = document.getElementById("adminBadge");
+  const changePassBtn = document.getElementById("changePassBtn");
   const refreshBtn = document.getElementById("refreshBtn");
   const exportBtn = document.getElementById("exportBtn");
   const logoutBtn = document.getElementById("logoutBtn");
@@ -626,6 +945,26 @@
   const sortOrder = document.getElementById("sortOrder");
   const galleryGrid = document.getElementById("galleryGrid");
   const emptyState = document.getElementById("emptyState");
+
+  const passModal = document.getElementById("passModal");
+  const passForm = document.getElementById("passForm");
+  const passClose = document.getElementById("passClose");
+  const newPassInput = document.getElementById("newPassInput");
+  const passSaveBtn = document.getElementById("passSaveBtn");
+
+  const voiceFab = document.getElementById("voiceFab");
+  const voiceFabBadge = document.getElementById("voiceFabBadge");
+  const voiceDrawer = document.getElementById("voiceDrawer");
+  const vdClose = document.getElementById("vdClose");
+  const micBtn = document.getElementById("micBtn");
+  const speechHint = document.getElementById("speechHint");
+  const vdPhotoTag = document.getElementById("vdPhotoTag");
+  const vdPhotoTagText = document.getElementById("vdPhotoTagText");
+  const vdClearPhoto = document.getElementById("vdClearPhoto");
+  const fbMessage = document.getElementById("fbMessage");
+  const fbSubmit = document.getElementById("fbSubmit");
+  const fbFilter = document.getElementById("fbFilter");
+  const fbList = document.getElementById("fbList");
 
   const lightbox = document.getElementById("lightbox");
   const lbTitle = document.getElementById("lbTitle");
@@ -643,7 +982,7 @@
     toastEl.textContent = msg;
     toastEl.classList.remove("hidden");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2800);
   }
 
   async function rpc(name, payload) {
@@ -685,6 +1024,10 @@
     return Boolean(set && set.has(state.auth.username));
   }
 
+  function isAdmin() {
+    return Boolean(state.auth && state.auth.is_admin);
+  }
+
   async function loadPhotos() {
     if (state.photos.length) return;
     const res = await fetch("photos.json");
@@ -699,6 +1042,11 @@
         p_username: state.auth.username,
         p_passcode: state.auth.passcode,
       });
+      state.auth.is_admin = Boolean(data.is_admin);
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(state.auth));
+      adminBadge.classList.toggle("hidden", !state.auth.is_admin);
+      fbFilter.classList.toggle("hidden", !state.auth.is_admin);
+
       state.users = data.users || [];
       state.userMap = {};
       for (const u of state.users) {
@@ -711,9 +1059,11 @@
         nextVotes[fav.photo_id].add(fav.username);
       }
       state.votesByPhoto = nextVotes;
+      state.feedbacks = data.feedbacks || [];
 
       populateVoterFilter();
       render();
+      renderFeedbacks();
       if (!silent) showToast("Güncellendi");
     } catch (err) {
       if (String(err.message).includes("unauthorized")) {
@@ -778,6 +1128,28 @@
     statVoted.textContent = voted;
   }
 
+  function makeVoterChip(photoId, username, useFullName) {
+    const chip = document.createElement("span");
+    chip.className = "voter-chip";
+    const label = document.createElement("span");
+    label.textContent = useFullName ? fullName(username) : firstName(username);
+    chip.appendChild(label);
+
+    if (isAdmin() || (state.auth && state.auth.username === username)) {
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "voter-chip-del";
+      delBtn.title = `${fullName(username)} favını sil`;
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteFavorite(photoId, username);
+      });
+      chip.appendChild(delBtn);
+    }
+    return chip;
+  }
+
   function render() {
     updateStats();
     computeFiltered();
@@ -832,12 +1204,22 @@
       const foot = document.createElement("div");
       foot.className = "card-foot";
 
-      const votersText = document.createElement("div");
-      votersText.className = "voters-text";
-      votersText.textContent = favCount > 0
-        ? voters.map(firstName).join(", ")
-        : "Henüz fav yok";
-      votersText.title = favCount > 0 ? voters.map(fullName).join(", ") : "";
+      if (isAdmin() && favCount > 0) {
+        const chipsRow = document.createElement("div");
+        chipsRow.className = "voter-chips-row";
+        for (const v of voters) {
+          chipsRow.appendChild(makeVoterChip(photo.id, v, false));
+        }
+        foot.appendChild(chipsRow);
+      } else {
+        const votersText = document.createElement("div");
+        votersText.className = "voters-text";
+        votersText.textContent = favCount > 0
+          ? voters.map(firstName).join(", ")
+          : "Henüz fav yok";
+        votersText.title = favCount > 0 ? voters.map(fullName).join(", ") : "";
+        foot.appendChild(votersText);
+      }
 
       const favBtn = document.createElement("button");
       favBtn.type = "button";
@@ -848,7 +1230,6 @@
         toggleFavorite(photo.id);
       });
 
-      foot.appendChild(votersText);
       foot.appendChild(favBtn);
 
       card.appendChild(thumbWrap);
@@ -866,7 +1247,6 @@
     if (!state.auth || state.pendingToggles.has(photoId)) return;
     state.pendingToggles.add(photoId);
 
-    // Optimistic update
     const prevSet = new Set(state.votesByPhoto[photoId] || []);
     const nextSet = new Set(prevSet);
     if (nextSet.has(state.auth.username)) {
@@ -891,6 +1271,37 @@
       showToast("Kaydedilemedi: " + err.message);
     } finally {
       state.pendingToggles.delete(photoId);
+    }
+  }
+
+  async function deleteFavorite(photoId, targetUsername) {
+    if (!state.auth) return;
+    const key = `${photoId}:${targetUsername}`;
+    if (state.pendingToggles.has(key)) return;
+    state.pendingToggles.add(key);
+
+    const prevSet = new Set(state.votesByPhoto[photoId] || []);
+    const nextSet = new Set(prevSet);
+    nextSet.delete(targetUsername);
+    state.votesByPhoto[photoId] = nextSet;
+    render();
+
+    try {
+      const res = await rpc("gala_yk_admin_delete_favorite", {
+        p_username: state.auth.username,
+        p_passcode: state.auth.passcode,
+        p_photo_id: photoId,
+        p_target_username: targetUsername,
+      });
+      state.votesByPhoto[photoId] = new Set(res.voters || []);
+      render();
+      showToast(`${fullName(targetUsername)} favı silindi`);
+    } catch (err) {
+      state.votesByPhoto[photoId] = prevSet;
+      render();
+      showToast("Silinemedi: " + err.message);
+    } finally {
+      state.pendingToggles.delete(key);
     }
   }
 
@@ -920,9 +1331,17 @@
     lbImg.src = `thumbs/${photo.id}.jpg`;
     lbImg.alt = `Fotoğraf #${photo.id}`;
 
-    lbVoters.innerHTML = voters.length > 0
-      ? `<strong>${voters.length} fav:</strong> ${voters.map(fullName).join(", ")}`
-      : "Henüz kimse favlamadı";
+    lbVoters.innerHTML = "";
+    if (voters.length > 0) {
+      const strong = document.createElement("strong");
+      strong.textContent = `${voters.length} fav:`;
+      lbVoters.appendChild(strong);
+      for (const v of voters) {
+        lbVoters.appendChild(makeVoterChip(photo.id, v, true));
+      }
+    } else {
+      lbVoters.textContent = "Henüz kimse favlamadı";
+    }
 
     lbFavBtn.className = "lb-fav-btn" + (mine ? " active" : "");
     lbFavBtn.textContent = mine ? "❤️ Favlandı (Kaldır - F)" : "🤍 Favla (F)";
@@ -933,6 +1352,296 @@
     const n = state.filteredPhotos.length;
     state.lbIndex = (state.lbIndex + delta + n) % n;
     renderLightboxContent();
+  }
+
+  // Passcode modal
+  changePassBtn.addEventListener("click", () => {
+    newPassInput.value = "";
+    passModal.classList.remove("hidden");
+    setTimeout(() => newPassInput.focus(), 50);
+  });
+  passClose.addEventListener("click", () => passModal.classList.add("hidden"));
+  passModal.addEventListener("click", (e) => {
+    if (e.target === passModal) passModal.classList.add("hidden");
+  });
+  passForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!state.auth) return;
+    const nextPass = newPassInput.value.trim();
+    if (nextPass.length < 3) {
+      showToast("Şifre en az 3 karakter olmalı");
+      return;
+    }
+    passSaveBtn.disabled = true;
+    passSaveBtn.textContent = "Kaydediliyor...";
+    try {
+      const res = await rpc("gala_yk_change_passcode", {
+        p_username: state.auth.username,
+        p_current_passcode: state.auth.passcode,
+        p_new_passcode: nextPass,
+      });
+      if (!res || !res.ok) {
+        throw new Error((res && res.error) || "Şifre değiştirilemedi");
+      }
+      state.auth.passcode = nextPass;
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(state.auth));
+      passModal.classList.add("hidden");
+      showToast("Şifren güncellendi");
+    } catch (err) {
+      showToast("Hata: " + err.message);
+    } finally {
+      passSaveBtn.disabled = false;
+      passSaveBtn.textContent = "Kaydet";
+    }
+  });
+
+  // Voice Feedback ("Dokun & Konuş")
+  let recognition = null;
+  let isListening = false;
+  const SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  const isAndroid = /Android/i.test(navigator.userAgent || "");
+
+  function updatePhotoTagUI() {
+    if (state.fbTagPhotoId) {
+      vdPhotoTagText.textContent = `#${state.fbTagPhotoId} hakkında`;
+      vdPhotoTag.classList.remove("hidden");
+    } else {
+      vdPhotoTag.classList.add("hidden");
+    }
+  }
+
+  voiceFab.addEventListener("click", () => {
+    const opening = voiceDrawer.classList.contains("hidden");
+    voiceDrawer.classList.toggle("hidden", !opening);
+    if (opening) {
+      if (!lightbox.classList.contains("hidden") && state.filteredPhotos[state.lbIndex]) {
+        state.fbTagPhotoId = state.filteredPhotos[state.lbIndex].id;
+      }
+      updatePhotoTagUI();
+      renderFeedbacks();
+    }
+  });
+
+  vdClose.addEventListener("click", () => {
+    if (isListening && recognition) recognition.stop();
+    voiceDrawer.classList.add("hidden");
+  });
+
+  vdClearPhoto.addEventListener("click", () => {
+    state.fbTagPhotoId = null;
+    updatePhotoTagUI();
+  });
+
+  function stopListeningUI() {
+    isListening = false;
+    micBtn.classList.remove("listening");
+    micBtn.textContent = "🎤 Dokun & Konuş";
+  }
+
+  micBtn.addEventListener("click", () => {
+    speechHint.classList.add("hidden");
+    if (isListening && recognition) {
+      recognition.stop();
+      stopListeningUI();
+      return;
+    }
+    if (!SpeechCtor) {
+      speechHint.textContent = "Bu tarayıcıda canlı ses tanıma yok; klavyedeki mikrofon tuşunu veya metin kutusunu kullanabilirsin.";
+      speechHint.classList.remove("hidden");
+      return;
+    }
+
+    const rec = new SpeechCtor();
+    rec.lang = "tr-TR";
+    rec.continuous = !isAndroid;
+    rec.interimResults = true;
+    recognition = rec;
+
+    const baseText = fbMessage.value.trim() ? fbMessage.value.trim() + " " : "";
+    let lastTranscript = "";
+
+    rec.onstart = () => {
+      isListening = true;
+      micBtn.classList.add("listening");
+      micBtn.textContent = "⏹ Dinleniyor... Durdur";
+    };
+
+    rec.onresult = (event) => {
+      const parts = [];
+      for (let i = 0; i < event.results.length; i++) {
+        const t = (event.results[i][0] && event.results[i][0].transcript || "").trim();
+        if (t) parts.push(t);
+      }
+      // Deduplicate growing Android interim repeats
+      let merged = "";
+      for (const p of parts) {
+        if (!merged) merged = p;
+        else if (p.toLowerCase().startsWith(merged.toLowerCase())) merged = p;
+        else if (!merged.toLowerCase().endsWith(p.toLowerCase())) merged += " " + p;
+      }
+      if (merged && merged !== lastTranscript) {
+        lastTranscript = merged;
+        fbMessage.value = baseText + merged;
+      }
+    };
+
+    rec.onerror = () => {
+      speechHint.textContent = "Mikrofon başlatılamadı; metin kutusunu kullanabilirsin.";
+      speechHint.classList.remove("hidden");
+      stopListeningUI();
+    };
+
+    rec.onend = () => {
+      stopListeningUI();
+    };
+
+    try {
+      rec.start();
+    } catch (_) {
+      speechHint.textContent = "Mikrofon başlatılamadı; metin kutusunu kullanabilirsin.";
+      speechHint.classList.remove("hidden");
+      stopListeningUI();
+    }
+  });
+
+  fbSubmit.addEventListener("click", async () => {
+    if (!state.auth) return;
+    const msg = fbMessage.value.trim();
+    if (!msg) {
+      showToast("Önce konuş veya mesaj yaz");
+      return;
+    }
+    if (isListening && recognition) recognition.stop();
+
+    fbSubmit.disabled = true;
+    fbSubmit.textContent = "Gönderiliyor...";
+    try {
+      const res = await rpc("gala_yk_submit_feedback", {
+        p_username: state.auth.username,
+        p_passcode: state.auth.passcode,
+        p_message: msg,
+        p_photo_id: state.fbTagPhotoId || null,
+      });
+      if (!res || !res.ok) {
+        throw new Error((res && res.error) || "Gönderilemedi");
+      }
+      fbMessage.value = "";
+      state.fbTagPhotoId = null;
+      updatePhotoTagUI();
+      await refreshState(true);
+      showToast("Geri bildirimin Mustafa'nın onayına gönderildi");
+    } catch (err) {
+      showToast("Hata: " + err.message);
+    } finally {
+      fbSubmit.disabled = false;
+      fbSubmit.textContent = "Gönder";
+    }
+  });
+
+  fbFilter.addEventListener("change", renderFeedbacks);
+
+  async function reviewFeedback(feedbackId, action) {
+    if (!state.auth) return;
+    try {
+      await rpc("gala_yk_review_feedback", {
+        p_username: state.auth.username,
+        p_passcode: state.auth.passcode,
+        p_feedback_id: feedbackId,
+        p_action: action,
+      });
+      await refreshState(true);
+      showToast(action === "approve" ? "Onaylandı" : action === "reject" ? "Reddedildi" : "Silindi");
+    } catch (err) {
+      showToast("İşlem hatası: " + err.message);
+    }
+  }
+
+  function renderFeedbacks() {
+    const pendingCount = state.feedbacks.filter(f => f.status === "pending").length;
+    if (isAdmin() && pendingCount > 0) {
+      voiceFabBadge.textContent = pendingCount;
+      voiceFabBadge.classList.remove("hidden");
+    } else {
+      voiceFabBadge.classList.add("hidden");
+    }
+
+    let items = state.feedbacks.slice();
+    if (isAdmin() && fbFilter.value === "pending") {
+      items = items.filter(f => f.status === "pending");
+    }
+
+    fbList.innerHTML = "";
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "vd-hint";
+      empty.textContent = isAdmin() && fbFilter.value === "pending"
+        ? "Onay bekleyen geri bildirim yok."
+        : "Henüz geri bildirim yok.";
+      fbList.appendChild(empty);
+      return;
+    }
+
+    const statusLabels = {
+      pending: "⏳ Onay Bekliyor",
+      approved: "✅ Onaylandı",
+      rejected: "❌ Reddedildi",
+    };
+
+    for (const fb of items) {
+      const card = document.createElement("div");
+      card.className = "fb-item";
+
+      const meta = document.createElement("div");
+      meta.className = "fb-meta";
+
+      const author = document.createElement("span");
+      author.className = "fb-author";
+      author.textContent = fullName(fb.username) + (fb.photo_id ? ` · #${fb.photo_id}` : "");
+
+      const st = document.createElement("span");
+      st.className = `fb-status ${fb.status}`;
+      st.textContent = statusLabels[fb.status] || fb.status;
+
+      meta.appendChild(author);
+      meta.appendChild(st);
+
+      const msg = document.createElement("div");
+      msg.className = "fb-msg";
+      msg.textContent = fb.message;
+
+      card.appendChild(meta);
+      card.appendChild(msg);
+
+      if (isAdmin()) {
+        const actions = document.createElement("div");
+        actions.className = "fb-actions";
+        if (fb.status !== "approved") {
+          const okBtn = document.createElement("button");
+          okBtn.type = "button";
+          okBtn.className = "fb-btn approve";
+          okBtn.textContent = "✓ Onayla";
+          okBtn.addEventListener("click", () => reviewFeedback(fb.id, "approve"));
+          actions.appendChild(okBtn);
+        }
+        if (fb.status !== "rejected") {
+          const rejBtn = document.createElement("button");
+          rejBtn.type = "button";
+          rejBtn.className = "fb-btn reject";
+          rejBtn.textContent = "✕ Reddet";
+          rejBtn.addEventListener("click", () => reviewFeedback(fb.id, "reject"));
+          actions.appendChild(rejBtn);
+        }
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "fb-btn del";
+        delBtn.textContent = "🗑 Sil";
+        delBtn.addEventListener("click", () => reviewFeedback(fb.id, "delete"));
+        actions.appendChild(delBtn);
+        card.appendChild(actions);
+      }
+
+      fbList.appendChild(card);
+    }
   }
 
   // Export top favorited JSON
@@ -979,6 +1688,8 @@
     state.auth = auth;
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(auth));
     currentUserBadge.textContent = auth.display_name;
+    adminBadge.classList.toggle("hidden", !auth.is_admin);
+    fbFilter.classList.toggle("hidden", !auth.is_admin);
     loginView.classList.add("hidden");
     appView.classList.remove("hidden");
 
@@ -990,6 +1701,8 @@
     state.auth = null;
     localStorage.removeItem(AUTH_STORAGE_KEY);
     closeLightbox();
+    voiceDrawer.classList.add("hidden");
+    passModal.classList.add("hidden");
     appView.classList.add("hidden");
     loginView.classList.remove("hidden");
     loginPasscode.value = "";
@@ -1061,6 +1774,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (lightbox.classList.contains("hidden")) return;
+    if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "Escape") closeLightbox();
     else if (e.key === "ArrowLeft") stepLightbox(-1);
     else if (e.key === "ArrowRight") stepLightbox(1);
